@@ -3,7 +3,10 @@ package com.cms.mapper;
 import com.cms.dto.request.SuspectReqDto;
 import com.cms.dto.response.SuspectResDto;
 import com.cms.model.Suspect;
+import org.springframework.stereotype.Component;
 
+
+@Component
 public class SuspectMapper {
 
     public static Suspect mapDtoToEntity(SuspectReqDto dto) {

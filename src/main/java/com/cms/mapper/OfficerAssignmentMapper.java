@@ -3,9 +3,12 @@ package com.cms.mapper;
 import com.cms.dto.request.OfficerAssignmentReqDto;
 import com.cms.dto.response.OfficerAssignmentResDto;
 import com.cms.model.OfficerAssignment;
+import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 
+
+@Component
 public class OfficerAssignmentMapper {
     public static OfficerAssignment mapDtoToEntity(
             OfficerAssignmentReqDto dto){

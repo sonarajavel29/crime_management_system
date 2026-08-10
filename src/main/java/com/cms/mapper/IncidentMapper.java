@@ -2,7 +2,9 @@ package com.cms.mapper;
 import com.cms.dto.request.IncidentReqDto;
 import com.cms.dto.response.IncidentResDto;
 import com.cms.model.Incident;
+import org.springframework.stereotype.Component;
 
+@Component
 public class IncidentMapper {
 
     public static Incident mapDtoToEntity(IncidentReqDto dto){

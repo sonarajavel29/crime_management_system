@@ -3,9 +3,11 @@ package com.cms.mapper;
 import com.cms.dto.request.IncidentHistoryReqDto;
 import com.cms.dto.response.IncidentHistoryResDto;
 import com.cms.model.IncidentHistory;
+import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 
+@Component
 public class IncidentHistoryMapper {
 
     public static IncidentHistory mapDtoToEntity(

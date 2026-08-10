@@ -1,6 +1,5 @@
 package com.cms.dto.request;
 
-import com.cms.enums.Role;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 

@@ -2,9 +2,10 @@ package com.cms.mapper;
 import com.cms.dto.request.CitizenReqDto;
 import com.cms.dto.response.CitizenResDto;
 import com.cms.model.Citizen;
+import org.springframework.stereotype.Component;
 
-import java.time.LocalDate;
 
+@Component
 public class CitizenMapper {
 
     public static Citizen mapDtoToEntity(CitizenReqDto dto){

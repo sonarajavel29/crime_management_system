@@ -101,7 +101,7 @@ public class EvidenceController {
     @PostMapping("/file/upload/{evidenceId}")
     public UploadDto uploadEvidenceFile(
             @PathVariable long evidenceId,
-            @RequestParam("eFile") MultipartFile file) throws IOException, InterruptedException {
+            @RequestParam("eFile") MultipartFile file) throws IOException {
 
         return evidenceService.uploadFile(evidenceId, file);
     }

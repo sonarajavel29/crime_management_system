@@ -2,7 +2,10 @@ package com.cms.mapper;
 import com.cms.dto.request.EvidenceReqDto;
 import com.cms.dto.response.EvidenceResDto;
 import com.cms.model.Evidence;
+import org.springframework.stereotype.Component;
 
+
+@Component
 public class EvidenceMapper {
 
     public static Evidence mapDtoToEntity(EvidenceReqDto dto){
