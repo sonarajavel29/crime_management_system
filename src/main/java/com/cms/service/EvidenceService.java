@@ -13,6 +13,7 @@ import com.cms.repository.EvidenceRepository;
 import com.cms.repository.IncidentRepository;
 import com.cms.repository.OfficerRepository;
 import com.cms.repository.StationHeadRepository;
+import com.cms.utility.UploadUtility;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -36,6 +37,7 @@ public class EvidenceService {
     private final IncidentRepository incidentRepository;
     private final OfficerRepository officerRepository;
     private final StationHeadRepository stationHeadRepository;
+    private final UploadUtility uploadUtility;
     private static final String uploadPath = "/Users/sonali/crime-management-system/public/evidence";
 
     public EvidenceResDto add(EvidenceReqDto evidenceReqDto){
@@ -190,19 +192,29 @@ public class EvidenceService {
         Evidence evidence = evidenceRepository.fetchById(evidenceId)
                 .orElseThrow(() -> new ResourceNotFoundException("Evidence not found"));
 
-        Path uPathDir = Paths.get(uploadPath);
+        uploadUtility.validateEvidenceFile(file);
 
-        // Resolve the file into a path -- target
-        Path filePath = uPathDir.resolve(Objects.requireNonNull(file.getOriginalFilename()));
+        Path uPathDir = Paths.get(uploadPath);
 
         if (!Files.exists(uPathDir)) {
             Files.createDirectories(uPathDir);
         }
 
-        // upload the file
-        Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
+        Path filePath = uPathDir.resolve(
+                Objects.requireNonNull(file.getOriginalFilename())
+        );
 
-        // Only save the file name to the database, not the entire Mac path
+        Files.copy(
+                file.getInputStream(),
+                filePath,
+                StandardCopyOption.REPLACE_EXISTING
+        );
+
+        evidence.setFileName(file.getOriginalFilename());
+        evidence.setFileType(file.getContentType());
+        evidence.setUploadedDate(LocalDateTime.now());
+
+        // Store only the filename in DB
         evidence.setFilePath(file.getOriginalFilename());
 
         evidence = evidenceRepository.save(evidence);
@@ -214,6 +226,5 @@ public class EvidenceService {
                 "File upload success"
         );
     }
-
 
 }
